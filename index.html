@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Botanical Singularity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-center: #0f172a; --bg-edge: #020617; --panel: rgba(13, 19, 31, 0.65); --text: #e2e8f0; --border: rgba(51, 65, 85, 0.6); --pho: #fde047; --wat: #60a5fa; --min: #a8a29e; --bio: #22c55e; --atm: #34d399; --fos: #78716c; --mut: #c084fc; --sta: #fbbf24; --pla: #f43f5e; --met: #d6d3d1; --dar: #818cf8; --tim: #d946ef; --ent: #f97316; --ano: #9ca3af; --voi: #9333ea; --con: #e879f9; --inf: #38bdf8; --par: #e5e7eb; --sin: #ffffff; }
+        * { box-sizing: border-box; } ::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius: 4px; } ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        body { font-family: 'Rajdhani', sans-serif; background: radial-gradient(circle at 50% 0%, var(--bg-center), var(--bg-edge)) fixed; color: var(--text); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        h1 { font-size: 2.5rem; color: var(--bio); margin: 0 0 5px 0; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 15px rgba(34, 197, 94, 0.5), 0 0 30px rgba(34, 197, 94, 0.2); animation: pulse-glow 3s infinite alternate; }
+        @keyframes pulse-glow { from { text-shadow: 0 0 10px rgba(34,197,94,0.4); } to { text-shadow: 0 0 20px rgba(34,197,94,0.8), 0 0 30px rgba(34,197,94,0.3); } }
+        .subtitle { color: #94a3b8; margin-top:0; margin-bottom: 25px; text-align: center; font-size: 1.1rem; letter-spacing: 1px; }
+        .top-bar { display: flex; gap: 15px; margin-bottom: 25px; width: 100%; max-width: 1400px; justify-content: center; }
+        button { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; background: rgba(30, 41, 59, 0.8); color: white; border: 1px solid var(--border); padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: all 0.2s ease; text-transform: uppercase; letter-spacing: 1px; backdrop-filter: blur(4px); }
+        button:hover:not(:disabled) { background: rgba(51, 65, 85, 0.9); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.2); } button:disabled { opacity: 0.3; cursor: not-allowed; border: 1px dashed #475569; background: rgba(0,0,0,0.2); box-shadow: none; transform: none; }
+        .btn-main-click { background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(16,185,129,0.4)); border-color: var(--bio); color: var(--bio); box-shadow: inset 0 0 10px rgba(34,197,94,0.2), 0 0 10px rgba(34,197,94,0.2); } .btn-main-click:hover:not(:disabled) { background: linear-gradient(135deg, rgba(34,197,94,0.4), rgba(16,185,129,0.6)); color: white; box-shadow: 0 0 20px rgba(34,197,94,0.4); }
+        .main-grid { display: grid; grid-template-columns: 350px 1fr; gap: 25px; width: 100%; max-width: 1500px; }
+        .panel { background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05); }
+        h3 { margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 2px; color: #f8fafc; }
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.3); font-size: 1.15rem; font-weight: 600; } .res-row:last-child { border-bottom: none; }
+        .res-rate { font-size: 0.85rem; opacity: 0.6; font-family: 'JetBrains Mono', monospace; width: 95px; text-align: right; display: inline-block; } .res-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 95px; text-align: right; display: inline-block; font-size: 1.1rem; }
+        .r-pho{color:var(--pho);text-shadow:0 0 8px rgba(253,224,71,0.4);} .r-wat{color:var(--wat);text-shadow:0 0 8px rgba(96,165,250,0.4);} .r-min{color:var(--min);} .r-bio{color:var(--bio);text-shadow:0 0 8px rgba(34,197,94,0.4);} .r-atm{color:var(--atm);text-shadow:0 0 8px rgba(52,211,153,0.4);} .r-fos{color:var(--fos);} .r-mut{color:var(--mut);text-shadow:0 0 12px var(--mut);font-weight:bold;} .r-sta{color:var(--sta);text-shadow:0 0 8px rgba(251,191,36,0.5);} .r-pla{color:var(--pla);text-shadow:0 0 8px rgba(244,63,94,0.5);} .r-met{color:var(--met);} .r-dar{color:var(--dar);text-shadow:0 0 12px var(--dar);font-weight:bold;} .r-tim{color:var(--tim);text-shadow:0 0 8px rgba(217,70,239,0.5);} .r-ent{color:var(--ent);text-shadow:0 0 8px rgba(249,115,22,0.5);} .r-ano{color:var(--ano);} .r-voi{color:var(--voi);text-shadow:0 0 12px var(--voi);font-weight:bold;} .r-con{color:var(--con);text-shadow:0 0 8px rgba(232,121,249,0.5);} .r-inf{color:var(--inf);text-shadow:0 0 8px rgba(56,189,248,0.5);} .r-par{color:var(--par);} .r-sin{color:var(--sin);text-shadow:0 0 15px white,0 0 30px white;font-weight:bold;}
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; overflow-x: auto; scrollbar-width: thin; }
+        .tab-btn { background: rgba(0,0,0,0.2); border: 1px solid transparent; color: #64748b; font-size: 1.1rem; padding: 10px 15px; border-radius: 4px 4px 0 0; } .tab-btn:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; transform: none; } .tab-btn.active { background: rgba(30, 41, 59, 0.8); color: white; border: 1px solid var(--border); border-bottom: 2px solid var(--bio); box-shadow: 0 -4px 15px rgba(0,0,0,0.2); }
+        .upg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 15px; }
+        .item-card { background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%); border: 1px solid var(--border); padding: 15px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; } .item-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--wat), transparent); opacity: 0; transition: opacity 0.3s; } .item-card:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(0,0,0,0.4); border-color: rgba(96, 165, 250, 0.3); background: linear-gradient(180deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%); } .item-card:hover::before { opacity: 1; }
+        .item-card.upgrade{border-color:rgba(168,85,247,0.3);} .item-card.upgrade::before{background:linear-gradient(90deg,transparent,var(--mut),transparent);} .item-card.upgrade:hover{border-color:rgba(168,85,247,0.6);box-shadow:0 12px 25px rgba(0,0,0,0.4),0 0 15px rgba(168,85,247,0.15);}
+        .item-card.global{border-color:rgba(251,191,36,0.4);background:linear-gradient(180deg,rgba(69,26,3,0.4) 0%,rgba(15,23,42,0.6) 100%);} .item-card.global::before{background:linear-gradient(90deg,transparent,var(--sta),transparent);} .item-card.global:hover{border-color:var(--sta);box-shadow:0 12px 25px rgba(0,0,0,0.5),0 0 20px rgba(251,191,36,0.2);}
+        .item-card.overdrive{border-color:rgba(34,197,94,0.4);background:linear-gradient(180deg,rgba(6,78,59,0.3) 0%,rgba(15,23,42,0.6) 100%);} .item-card.overdrive::before{background:linear-gradient(90deg,transparent,var(--bio),transparent);} .item-card.overdrive:hover{border-color:var(--bio);box-shadow:0 12px 25px rgba(0,0,0,0.5),0 0 20px rgba(34,197,94,0.2);}
+        .item-header { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
+        .item-desc { font-size: 0.9rem; color: #94a3b8; margin-bottom: 12px; min-height: 40px; line-height: 1.4; font-weight: 600;} .warning { color: #f43f5e; font-weight: bold; text-shadow: 0 0 5px rgba(244,63,94,0.4); }
+        .item-cost { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; font-family: 'JetBrains Mono', monospace;} .cost-badge { background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; }
+        .btn-buy { width: 100%; padding: 10px; background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%); border: none; box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); } .btn-buy:hover:not(:disabled) { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); box-shadow: 0 0 12px rgba(37,99,235,0.5); }
+        .btn-buy.upg{background:linear-gradient(180deg,#9333ea 0%,#6b21a8 100%);} .btn-buy.upg:hover:not(:disabled){background:linear-gradient(180deg,#a855f7 0%,#7e22ce 100%);box-shadow:0 0 12px rgba(147,51,234,0.5);}
+        .btn-buy.glob{background:linear-gradient(180deg,#f59e0b 0%,#b45309 100%);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.8);} .btn-buy.glob:hover:not(:disabled){background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%);box-shadow:0 0 15px rgba(245,158,11,0.6);}
+        .btn-buy.odrive{background:linear-gradient(180deg,#16a34a 0%,#15803d 100%);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.8);} .btn-buy.odrive:hover:not(:disabled){background:linear-gradient(180deg,#22c55e 0%,#16a34a 100%);box-shadow:0 0 15px rgba(34,197,94,0.6);}
+        .btn-rebirth { width: 100%; padding: 18px; margin-top: 25px; font-size: 1.2rem; letter-spacing: 2px; border: 1px solid rgba(255,255,255,0.2); position: relative; overflow: hidden; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+        .btn-rebirth::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%); transform: rotate(30deg) translateY(-100%); transition: transform 0.5s ease; }
+        .btn-rebirth:hover:not(:disabled)::after { transform: rotate(30deg) translateY(100%); }
+        .reb-1{background:linear-gradient(135deg,#7e22ce,#4c1d95);} .reb-2{background:linear-gradient(135deg,#4338ca,#312e81);} .reb-3{background:linear-gradient(135deg,#7e22ce,#000000);} .reb-4{background:linear-gradient(135deg,#f1f5f9,#94a3b8);color:black;text-shadow:none;font-weight:800;}
+        #log { margin-top: 25px; height: 160px; overflow-y: auto; padding: 12px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(51, 65, 85, 0.8); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #34d399; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); }
+        .log-entry { margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px dashed rgba(52, 211, 153, 0.2); line-height: 1.4; } .log-time { color: #64748b; margin-right: 8px; }
+        .shop-btn { background: linear-gradient(90deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8)); border: 1px solid rgba(100, 116, 139, 0.4); border-left: 3px solid #64748b; text-align: left; padding: 12px; width: 100%; display: block; margin-bottom: 8px; font-size: 1rem; }
+        .shop-btn:hover { background: linear-gradient(90deg, rgba(30, 41, 59, 0.9), rgba(51, 65, 85, 0.9)); border-left-color: var(--wat); transform: translateX(4px); }
+    </style>
+</head>
+<body>
+    <h1>Botanical Singularity</h1><div class="subtitle">Evolutions boost efficiency. Trade surplus heavy elements. Reach the absolute.</div>
+    <div class="top-bar">
+        <button class="btn-main-click" onclick="manualClick(1)">[+] Extract Ambient Matter</button>
+        <button id="btn-music" onclick="toggleMusic()">🔇 Initialize Resonance</button>
+        <button onclick="saveGame()">💾 Archive State</button>
+        
+        <button id="btn-wipe" onclick="resetGame()" style="background: rgba(153, 27, 27, 0.8); border-color: #ef4444; width: 220px;">⚠️ Annihilate Paradigm</button>
+    </div>
+    <div class="main-grid">
+        <div class="panel"><h3>Resources</h3><div id="res-container"></div><h3 style="margin-top:25px;">Matter Exchange</h3><div id="shop-container"></div><div id="rebirth-container"></div><div id="log"></div></div>
+        <div class="panel" style="padding-top: 15px;"><div class="tabs" id="tabs-container"></div><div id="content-container"></div></div>
+    </div>
+    <script>
+        const RES_META = {pho:{n:'Photons',c:'r-pho',p:1},wat:{n:'Water',c:'r-wat',p:1},min:{n:'Minerals',c:'r-min',p:1},bio:{n:'Biomass',c:'r-bio',p:99},atm:{n:'Atmosphere',c:'r-atm',p:99},fos:{n:'Fossils',c:'r-fos',p:99},mut:{n:'Mutagens',c:'r-mut',p:2,pRes:1},sta:{n:'Stardust',c:'r-sta',p:3},pla:{n:'Plasma',c:'r-pla',p:3},met:{n:'Meteorites',c:'r-met',p:3},dar:{n:'Dark Matter',c:'r-dar',p:3,pRes:1},tim:{n:'Timelines',c:'r-tim',p:4},ent:{n:'Entropy',c:'r-ent',p:4},ano:{n:'Anomalies',c:'r-ano',p:4},voi:{n:'Void Energy',c:'r-voi',p:4,pRes:1},con:{n:'Concepts',c:'r-con',p:5},inf:{n:'Infinity',c:'r-inf',p:5},par:{n:'Paradigms',c:'r-par',p:5},sin:{n:'Singularity',c:'r-sin',p:5,pRes:1}};
+        const PHASES = [{id:1,name:'Terrestrial'},{id:2,name:'Planetary',reqRes:'min',reqAmt:1000000,pRes:'mut',desc:"Achieve Sentience. Resets P1."},{id:3,name:'Cosmic',reqRes:'mut',reqAmt:100,pRes:'dar',desc:"Escape Orbit. Resets P1-2."},{id:4,name:'Multiversal',reqRes:'met',reqAmt:10000000,pRes:'voi',desc:"Pierce the Veil. Resets P1-3."},{id:5,name:'Abstract',reqRes:'ano',reqAmt:5e12,pRes:'sin',desc:"Become the Equation."}];
+        
+        const P3_NODES = [
+            {i:0, n:'Home Star', c:{sta:100, pla:100}, r:[], d:'The center. Generates 1 Meteorite/s.', x:0, y:0},
+            {i:1, n:'Ancestral Light I', c:{sta:10000, pla:5000}, r:[0], d:'Phase 1 Production x10.', x:-320, y:-180},
+            {i:2, n:'Ancestral Light II', c:{sta:100000, pla:50000}, r:[1], d:'Phase 1 Production x50.', x:-640, y:-360},
+            {i:3, n:'Ancestral Light III', c:{sta:1000000, pla:500000}, r:[2], d:'Phase 1 Production x100.', x:-960, y:-540},
+            {i:4, n:'Future Vision I', c:{sta:5e5, pla:2.5e5, met:5000}, r:[3], d:'Phase 4 Production x5.', x:-1280, y:-720},
+            {i:5, n:'Future Vision II', c:{sta:5e6, pla:2.5e6, met:50000}, r:[4], d:'Phase 4 Production x25.', x:-1600, y:-900},
+            {i:6, n:'Time Warp I', c:{sta:10000, pla:5000}, r:[0], d:'Global Tick Speed -0.05s.', x:320, y:-180},
+            {i:7, n:'Time Warp II', c:{sta:100000, pla:50000}, r:[6], d:'Global Tick Speed -0.05s.', x:640, y:-360},
+            {i:8, n:'Time Warp III', c:{sta:1000000, pla:500000}, r:[7], d:'Global Tick Speed -0.05s.', x:960, y:-540},
+            {i:9, n:'Time Warp IV', c:{sta:1e7, pla:5e6, met:100000}, r:[8], d:'Global Tick Speed -0.1s.', x:1280, y:-720},
+            {i:10, n:'Time Warp V', c:{sta:1e8, pla:5e7, met:1000000}, r:[9], d:'Global Tick Speed -0.1s.', x:1600, y:-900},
+            {i:11, n:'Resource Frugality I', c:{sta:10000, pla:5000}, r:[0], d:'Phase 1 Costs -10%.', x:-320, y:180},
+            {i:12, n:'Resource Frugality II', c:{sta:100000, pla:50000}, r:[11], d:'Phase 1 Costs -10%.', x:-640, y:360},
+            {i:13, n:'Resource Frugality III', c:{sta:1000000, pla:500000}, r:[12], d:'Phase 1 Costs -15%.', x:-960, y:540},
+            {i:14, n:'Path Synergy', c:{sta:5e5, pla:2.5e5, met:5000}, r:[13], d:'Phase 2 Upgrade Costs -20%.', x:-1280, y:720},
+            {i:15, n:'Multiversal Insight', c:{sta:5e6, pla:2.5e6, met:50000}, r:[14], d:'Phase 4 Costs -20%.', x:-1600, y:900},
+            {i:16, n:'Cosmic Siphon', c:{sta:500, pla:250}, r:[0], d:'Auto-clicks Ambient Matter 5x/sec.', x:320, y:180},
+            {i:17, n:'Meteor Shower', c:{sta:5000, pla:2500}, r:[16], d:'Passive Meteorites +100/s.', x:640, y:360},
+            {i:18, n:'Mutagenic Resonance', c:{sta:50000, pla:25000, met:500}, r:[17], d:'Mutagen yield from Rebirth x2.', x:960, y:540},
+            {i:19, n:'Starlight Forge', c:{sta:5e5, pla:2.5e5, met:5000}, r:[18], d:'Phase 3 Manual Extraction x100.', x:1280, y:720},
+            {i:31, n:'Cosmic Bombardment', c:{sta:5e6, pla:2.5e6, met:50000}, r:[19], d:'Passive Meteorites +2,000/s.', x:1600, y:900},
+            {i:20, n:'The Dark Core', c:{sta:5e7, pla:2.5e7, met:5e5}, r:[31], d:'Generates 1 Dark Matter/5 mins.', x:1920, y:1080},
+            {i:21, n:'Stardust Stream I', c:{sta:500, pla:250}, r:[0], d:'Passive Stardust +20/s.', x:0, y:-280},
+            {i:22, n:'Stardust Stream II', c:{sta:5000, pla:2500}, r:[21], d:'Passive Stardust +75/s.', x:0, y:-560},
+            {i:23, n:'Stardust Stream III', c:{sta:50000, pla:25000}, r:[22], d:'Passive Stardust +300/s.', x:0, y:-840},
+            {i:24, n:'Stardust Stream IV', c:{sta:5e5, pla:2.5e5, met:5000}, r:[23], d:'Passive Stardust +1,500/s.', x:0, y:-1120},
+            {i:25, n:'Stardust Stream V', c:{sta:5e6, pla:2.5e6, met:50000}, r:[24], d:'Passive Stardust +10,000/s.', x:0, y:-1400},
+            {i:34, n:'Mutagenic Nebula', c:{sta:5e7, pla:2.5e7, met:5e5}, r:[25], d:'Generates 1 Mutagen/min.', x:0, y:-1680, hid:true},
+            {i:26, n:'Plasma Flare I', c:{sta:500, pla:250}, r:[0], d:'Passive Plasma +20/s.', x:0, y:280},
+            {i:27, n:'Plasma Flare II', c:{sta:5000, pla:2500}, r:[26], d:'Passive Plasma +75/s.', x:0, y:560},
+            {i:28, n:'Plasma Flare III', c:{sta:50000, pla:25000}, r:[27], d:'Passive Plasma +300/s.', x:0, y:840},
+            {i:29, n:'Plasma Flare IV', c:{sta:5e5, pla:2.5e5, met:5000}, r:[28], d:'Passive Plasma +1,500/s.', x:0, y:1120},
+            {i:30, n:'Plasma Flare V', c:{sta:5e6, pla:2.5e6, met:50000}, r:[29], d:'Passive Plasma +10,000/s.', x:0, y:1400},
+            {i:32, n:'Abyssal Extract', c:{dar:5}, r:[20], d:'Phase 3 Generation x5.', x:2240, y:1260, hid:true},
+            {i:33, n:'Void Catalyst', c:{dar:25}, r:[32], d:'Phase 4 Production x50.', x:2560, y:1440, hid:true}
+        ];
+
+        let DB = { b: [], u: [] };
+        function genT(p, bN, uN, rA, rB, rC) {
+            bN.forEach((n, i) => {
+                let id = `b${p}_${i}`, isUpk = i%3===2, pr={}, cn={}, cs={}, pB=p===1?0.2:2, cB=p===1?10:500*p, cA=Math.pow(p===1?2.8:4,i)*cB, cM=p===1?1.25+(i*.04):1.15+(i*.02), sac=null, ds=isUpk?`<span class="warning">Drains ${rA} constantly</span> to synthesize ${rC}.`:`Extracts ambient resources steadily.`;
+                if(p===1) {
+                    let pA = Math.pow(10,Math.floor(i/3)); 
+                    if(i%2===0){cs[rA]=cA;cs[rB]=cA*.4;}else{cs[rB]=cA;cs[rA]=cA*.4;} if(i>=3)cs[rC]=cA*(.05*i)*0.82;
+                    if(i%3===0)pr[rA]=pA; if(i%3===1)pr[rB]=pA; if(i%3===2){pr[rC]=pA;sac=`b1_${i-2}`;ds=`<span class="warning">Sacrifices 1 ${bN[i-2]}</span> to synthesize ${rC}.`;}
+                } else {
+                    let pA = Math.pow(3.5,i)*pB;
+                    if(i%2===0){pr[rA]=pA;cs[rA]=cA;cs[rB]=cA*.4;}else{pr[rB]=pA;cs[rB]=cA;cs[rA]=cA*.4;}
+                    if(i>=3)cs[rC]=cA*(.05*i); if(i>=8)pr[rC]=pA*.1;
+                    if(isUpk){cn[rA]=pA*1.4;pr[rC]=pA*.8;}
+                }
+                DB.b.push({ id, phase:p, name:n, cost:cs, cMult:cM, prod:pr, cons:cn, desc:ds, isUpkeep:isUpk, sac });
+            });
+            uN.forEach((n, i) => {
+                let id=`u${p}_${i}`, isG=i%4===3, cs={}, tg=isG?'global':`b${p}_${i}`, m, ds;
+                if(isG){ let gT=Math.floor(i/4), gC=1e10*Math.pow(1e4,gT+(p-1)); cs[rA]=cs[rB]=cs[rC]=gC; m=3+(gT*2); ds=`<strong style="color:var(--sta)">Global Target:</strong> Multiplies ALL structure production by ${m.toFixed(1)}x.<br><span style="color:#94a3b8; font-size:0.8rem; font-family:'JetBrains Mono',monospace;">> NO UPKEEP PENALTY</span>`;}
+                else{ cs[rA]=Math.pow(p===1?4.5:6,i+1)*(p===1?40:100); cs[rB]=Math.pow(p===1?4.5:6,i+1)*(p===1?20:50); if(i>1)cs[rC]=Math.pow(4,i)*15*(p===1?0.82:1); m=2+(i*.2); ds=`Multiplies <span style="color:white">${bN[i]}</span> production by ${m.toFixed(1)}x.`;}
+                DB.u.push({ id, phase:p, name:n, cost:cs, target:tg, mult:m, desc:ds, isGlobal:isG });
+            });
+        }
+        genT(1, ['Sprout','Dew Catcher','Sun-Leaf','Deep Root','Mycelial Net','Xylem Vein','Phloem Pump','Bark Shield','Canopy Spread','Taproot Siphon','Symbiotic Fungi','World Seed'], ['Chlorophyll I','Osmosis I','Aquifer Tap','Gaia Network','Nitrogen Fix','Hardened Lignin','Deep Earth Sync','Planetary Leylines','Canopy Overdrive','Symbiotic Bloom','Solar Flare','World Soul'], 'pho','wat','min');
+        genT(4, ['Timeline Branch','Chaos Petal','Entanglement Root','Order Stem','Paradox Bloom','String Weaver','Dimension Tear','Quantum Leaf','Membrane Puncture','Nexus Bulb','Reality Anchor','Omniverse Seed'], ['Schrödinger Seed','Many-Worlds Theory','Entropy Reversal','Multiversal Roots','Tachyon Synthesis','Probability Fold','Absolute Truth','Void Stabilization','String Resonance','Membrane Permeability','Nth Dimension','Omniverse Unity'], 'tim','ent','ano');
+        genT(5, ['Thought Form','Logic Vine','Concept Weaver','Math Root','Truth Blossom','Essence Extractor','Infinity Spore','Alpha Root','Omega Leaf','The Monolith','Ascension Gate','Singularity Point'], ['Omniscience','Absolute Zero','Ascended Mechanics','The Final Theorem','Divine Code','Infinite Mass','The Equation','Beyond Time','Logic Transcendence','Concept Annihilation','God Thought','The Singularity'], 'con','inf','par');
+        
+        [1e4,2e5,3e6,4e7,5e8].forEach((c,i)=>{ DB.u.push({ id:`u1_odrive_${i}`, phase:1, name:`${["Flora Awakening","Ecosystem Synergy","Biosphere Mastery","Planetary Genesis","Terrestrial Apex"][i]} (${i+1}/5)`, cost:{pho:c,wat:c,min:c}, target:'phase1_odrive', mult:2, desc:`<strong style="color:var(--bio)">Phase 1 Overdrive:</strong> Multiplies ALL Phase 1 generation by 2x.`, isGlobal:false, reqBoost:i>0?`u1_odrive_${i-1}`:null });});
+
+        window.game = { res:{}, rate:{}, bld:{}, upg:{}, phase:1, p2path:0, p2lvl:0, p3:[], mut:{}, p3rev:false, vInf:0, lastTick:Date.now() }; let game = window.game, activeTab = 1;
+        for(let r in RES_META) { game.res[r] = 0; game.rate[r] = 0; } DB.b.forEach(b => game.bld[b.id] = 0); DB.u.forEach(u => game.upg[u.id] = false);
+
+        function getTickTime() { let p3s=0; if(game.p3.includes(6))p3s+=0.05; if(game.p3.includes(7))p3s+=0.05; if(game.p3.includes(8))p3s+=0.05; if(game.p3.includes(9))p3s+=0.1; if(game.p3.includes(10))p3s+=0.1; let effLvl=Math.min(5, game.p2lvl||0); return Math.max(0.1, 0.95-(game.p2path===1?effLvl*0.1:0)-p3s); }
+        function getCostMult(ph) { let effLvl=Math.min(5, game.p2lvl||0); let cm=game.p2path===3?1.0-0.1*effLvl:1.0; if(ph===1){if(game.p3.includes(11))cm-=0.1;if(game.p3.includes(12))cm-=0.1;if(game.p3.includes(13))cm-=0.15;} if(ph===2&&game.p3.includes(14))cm-=0.2; if(ph===4&&game.p3.includes(15))cm-=0.2; if(game.p2path===3 && game.p2lvl>=8 && (ph===3||ph===4)) cm *= 0.5; return Math.max(0.01, cm); }
+        function getActCost(cs, ph) { let cm=getCostMult(ph), ac={}; for(let r in cs) ac[r]=cs[r]*cm; return ac; }
+        function getCost(id) { let b=DB.b.find(x=>x.id===id), c=game.bld[id]||0, cs={}, cm=getCostMult(b.phase); let cM = b.cMult; if(game.p2path===3 && game.p2lvl>=7) cM = Math.max(1.05, cM - 0.05); for(let r in b.cost) cs[r]=b.cost[r]*Math.pow(cM,c)*cm; return cs; }
+        function getP2Cost(lvl) { const costs=[null, null, {min:1e7}, {min:1e8}, {min:1e9}, {min:1e10}, {met:5e6, sta:5e10, pla:5e10}, {voi:1000, tim:1e9, ent:1e9}, {par:5000, con:1e12, inf:1e12}]; return costs[lvl]; }
+        function formatP2Cost(cs) { return cs ? Object.keys(cs).map(r=>`${num(cs[r])} ${RES_META[r].n.toUpperCase()}`).join(' + ') : "MAX LEVEL REACHED"; }
+        function checkP2Afford(cs) { if(!cs) return false; for(let r in cs) if((game.res[r]||0) < cs[r]) return false; return true; }
+        function payP2Cost(cs) { for(let r in cs) game.res[r] -= cs[r]; }
+        
+        window.manualClick = function(times=1, noUpd=false) { 
+            let pMap={1:{r1:'pho',r2:'wat',b:1},3:{r1:'sta',r2:'pla',b:1},4:{r1:'tim',r2:'ent',b:200},5:{r1:'con',r2:'inf',b:250}};
+            let doClick = (ph) => {
+                let p = pMap[ph]; if(!p) return;
+                let effLvl = Math.min(5, game.p2lvl||0);
+                let amt = ph===3 ? 1 : p.b*(1+((game.res.mut||0)*0.05)); 
+                if(game.p2path===2 && game.p2lvl>0) amt *= Math.pow(1.2, effLvl); 
+                if(game.p2path===2 && game.p2lvl>=7) amt *= 10000;
+                if(game.p2path===4 && Math.random()<0.2) amt *= 5;
+                if(game.p2path===4 && game.p2lvl>=7) amt *= 100;
+                if(ph===3 && game.p3.includes(19)) amt *= 100; 
+                amt *= times;
+                game.res[p.r1]=(game.res[p.r1]||0)+amt; game.res[p.r2]=(game.res[p.r2]||0)+amt; 
+                if(game.p2path===1 && game.p2lvl>0 && p.r1==='pho') game.res.pho += 10*effLvl*times;
+            };
+            if (game.p2path===2 && game.p2lvl >= 6) { [1,3,4,5].forEach(i => { if(game.phase >= i) doClick(i); }); } 
+            else { doClick(activeTab===2 ? 1 : activeTab); }
+            if(!noUpd) updateUI(); 
+        }
+        function buyBld(id) { let b=DB.b.find(x=>x.id===id), c=getCost(id); for(let r in c) if((game.res[r]||0)<c[r]) return; if(b.sac&&(game.bld[b.sac]||0)<1) return; for(let r in c) game.res[r]-=c[r]; if(b.sac) game.bld[b.sac]--; game.bld[id]++; updateUI(); }
+        function buyUpg(id) { let u=DB.u.find(x=>x.id===id), c=getActCost(u.cost, u.phase); for(let r in c) if((game.res[r]||0)<c[r]) return; for(let r in c) game.res[r]-=c[r]; game.upg[id]=true; logMsg(u.target==='phase1_odrive'?`OVERDRIVE UNLOCKED: <span style="color:var(--bio)">${u.name}</span>`:u.isGlobal?`SYNERGY ACHIEVED: <span style="color:#fbbf24">${u.name}</span>`:`EVOLUTION UNLOCKED: <span style="color:#a855f7">${u.name}</span>`); buildContentUI(); }
+        function transmute(cR, tR) { let a=(game.res[cR]||0)*0.1; if(a<1) return; let yld = 25 + (game.p2path===3 ? 5*Math.min(5, game.p2lvl||0) : 0); if(game.p2path===3 && game.p2lvl>=6) yld = 250; game.res[cR]-=a; game.res[tR]+=(a*yld); logMsg(`EXCHANGE: -${num(a)} ${RES_META[cR].n} | +${num(a*yld)} ${RES_META[tR].n}`); updateUI(); }
+        
+        window.buyP3 = function(id) { let n=P3_NODES.find(x=>x.i===id); if(!n||game.p3.includes(id)) return; for(let r in n.c) if((game.res[r]||0)<n.c[r]) return; for(let r in n.c) game.res[r]-=n.c[r]; game.p3.push(id); logMsg(`CONSTELLATION UNLOCKED: <span style="color:var(--sta)">${n.n}</span>`); buildContentUI(); updateUI(); }
+
+        window.pickP2 = function(p) { game.p2path=p; game.p2lvl=1; logMsg(`PATH CHOSEN: ${p===1?'Velocity':p===2?'Dominance':p===3?'Efficiency':'Resonance'}. Phase 2 Awakened.`); buildContentUI(); updateUI(); }
+        window.upgradeP2 = function() {
+            if(game.p2lvl>=8) return; let c=getP2Cost(game.p2lvl+1), ac=getActCost(c, 2); if(!checkP2Afford(ac)) return; payP2Cost(ac);
+            let retainP1 = (game.p2path===2 && game.p2lvl >= 8);
+            if(!retainP1) { ['pho','wat','min'].forEach(r=>game.res[r]=0); DB.b.forEach(b=>{if(b.phase===1)game.bld[b.id]=0;}); DB.u.forEach(u=>{if(u.phase===1&&!u.isGlobal)game.upg[u.id]=false;}); }
+            game.p2lvl++; let mg=[0,0,10,30,60,100,0,0,0][game.p2lvl]; if(mg) game.res.mut=(game.res.mut||0)+mg; 
+            let ascMsg = ""; 
+            if(game.p2path===1){ if(game.p2lvl===6) ascMsg=" AUTO-CLICK ACTIVE."; if(game.p2lvl===7) ascMsg=" TIME DILATION ACTIVE."; if(game.p2lvl===8) ascMsg=" MULTIVERSAL SPEED BOOSTED."; }
+            if(game.p2path===2){ if(game.p2lvl===6) ascMsg=" OMNI-EXTRACTION ACTIVE."; if(game.p2lvl===7) ascMsg=" GLOBAL POWER ACTIVE."; if(game.p2lvl===8) ascMsg=" PARADIGM MASTERY ACTIVE."; }
+            if(game.p2path===3){ if(game.p2lvl===6) ascMsg=" EXCHANGE YIELD BOOSTED."; if(game.p2lvl===7) ascMsg=" COST SCALING REDUCED."; if(game.p2lvl===8) ascMsg=" MULTIVERSAL COSTS HALVED."; }
+            if(game.p2path===4){ if(game.p2lvl===6) ascMsg=" HARMONIC CASCADE ACTIVE."; if(game.p2lvl===7) ascMsg=" QUANTUM CLICKS ACTIVE."; if(game.p2lvl===8) ascMsg=" UNIVERSAL CHORD ACTIVE."; }
+            logMsg(`PHASE 2 EVOLVED TO LEVEL ${game.p2lvl}. `+(retainP1?"":"Paradigm Reset.")+(mg?` +${mg} Mutagens.`:"") + ascMsg); buildResUI(); buildContentUI(); updateUI();
+        }
+
+        window.mutateBld = function(id) { let cost = Math.pow(2, game.mut[id]||0); if((game.res.mut||0)<cost) return; game.res.mut-=cost; game.mut[id]=(game.mut[id]||0)+1; logMsg(`MUTATION: <span style="color:var(--mut)">${DB.b.find(x=>x.id===id).name}</span> evolved to Tier ${game.mut[id]}!`); buildContentUI(); updateUI(); }
+        window.revealP3 = function() { if((game.res.dar||0)<5) return; game.res.dar-=5; game.p3rev=true; logMsg(`COSMIC EVENT: <span style="color:var(--dar)">Hidden Constellations Revealed!</span>`); buildContentUI(); updateUI(); }
+        window.infuseVoid = function() { let cost = Math.pow(2, game.vInf||0); if((game.res.voi||0)<cost) return; game.res.voi-=cost; game.vInf=(game.vInf||0)+1; logMsg(`VOID INFUSION: <span style="color:var(--voi)">Phase 4 Mult x${Math.pow(2, game.vInf)}!</span>`); buildContentUI(); updateUI(); }
+
+        window.tz={x:0,y:0,s:1,d:false,sx:0,sy:0};
+        window.ts_dn=e=>{tz.d=true;tz.sx=e.clientX-tz.x;tz.sy=e.clientY-tz.y;let v=document.getElementById('tree-viewport');if(v)v.style.cursor='grabbing';};
+        window.ts_up=()=>{tz.d=false;let v=document.getElementById('tree-viewport');if(v)v.style.cursor='grab';};
+        window.ts_mv=e=>{if(!tz.d)return;tz.x=e.clientX-tz.sx;tz.y=e.clientY-tz.sy;window.updateTreeT();};
+        window.ts_wh=e=>{e.preventDefault();let z=e.deltaY<0?1.1:0.9;tz.s=Math.max(0.2,Math.min(3,tz.s*z));window.updateTreeT();};
+        window.updateTreeT=()=>{let c=document.getElementById('tree-canvas');if(c)c.style.transform=`translate(50%,50%) translate(${tz.x}px,${tz.y}px) scale(${tz.s})`;};
+
+        let preCon=0, wipeCon=false;
+        function prestige(tP) {
+            if((tP===2 || tP===3) && game.phase>=tP) return;
+            let pD=PHASES.find(p=>p.id===tP); if(!pD||(game.res[pD.reqRes]||0)<pD.reqAmt) return;
+            if(preCon!==tP) { preCon=tP; let b=document.getElementById(`btn-reb-${tP}`); if(b){b.innerHTML=`⚠️ CONFIRM REBIRTH? ⚠️<br><span style="font-size:0.8rem;">Click again to execute</span>`; b.style.borderColor="#ef4444";} setTimeout(()=>preCon===tP&&(preCon=0,buildResUI()),3000); return; }
+            preCon=0; let mm=game.p3.includes(18)?2:1, gn=Math.max(1,Math.floor(Math.sqrt((game.res[pD.reqRes]||0)/(pD.reqAmt*0.5)))); if(pD.pRes==='mut') gn*=mm; game.res[pD.pRes]=(game.res[pD.pRes]||0)+gn;
+            let retainP1 = (game.p2path===2 && game.p2lvl >= 8);
+            for(let r in RES_META) if(RES_META[r].p<tP&&!RES_META[r].pRes) { if(retainP1 && RES_META[r].p===1) continue; game.res[r]=0; }
+            DB.b.forEach(b=>{if(b.phase<tP) { if(retainP1 && b.phase===1) return; game.bld[b.id]=0; }}); DB.u.forEach(u=>{if(u.phase<tP&&!u.isGlobal) { if(retainP1 && u.phase===1) return; game.upg[u.id]=false; }});
+            if(tP>3) game.p3=[]; activeTab = game.phase = Math.max(game.phase, tP); logMsg(`ASCENSION PROTOCOL COMPLETE. Yield: +${gn} ${RES_META[pD.pRes].n}.`); buildResUI(); buildTabsUI(); buildShopUI(); buildContentUI();
+        }
+        async function resetGame() {
+            if(!wipeCon) { wipeCon=true; let b=document.getElementById('btn-wipe'); if(b)b.innerText="⚠️ CLICK AGAIN TO WIPE ⚠️"; setTimeout(()=>(wipeCon=false,b.innerText="⚠️ Annihilate Paradigm"),3000); return; } wipeCon=false;
+            if(useC&&uId&&fs) try { await fs.deleteDoc(fs.doc(db,'artifacts',aId,'users',uId,'saves','main')); }catch(e){} else try { localStorage.removeItem('botanicalV8'); }catch(e){}
+            for(let r in RES_META) game.res[r]=game.rate[r]=0; DB.b.forEach(b=>game.bld[b.id]=0); DB.u.forEach(u=>game.upg[u.id]=false); game.phase=activeTab=1; game.p2path=game.p2lvl=0; game.p3=[]; game.mut={}; game.p3rev=false; game.vInf=0; game.lastTick=Date.now();
+            tz={x:0,y:0,s:1,d:false,sx:0,sy:0}; buildResUI(); buildTabsUI(); buildShopUI(); buildContentUI(); logMsg("SYSTEM WIPED."); document.getElementById('btn-wipe').innerText="⚠️ Annihilate Paradigm";
+        }
+
+        function logMsg(m) { let l=document.getElementById('log'); if(l) l.innerHTML=`<div class="log-entry"><span class="log-time">[${new Date().toLocaleTimeString()}]</span> ${m}</div>`+l.innerHTML; }
+        function num(n) { if(!n) return '0'; if(n<10) return n.toFixed(1); if(n>=1e15) return (n/1e15).toFixed(2)+'Qa'; if(n>=1e12) return (n/1e12).toFixed(2)+'T'; if(n>=1e9) return (n/1e9).toFixed(2)+'B'; if(n>=1e6) return (n/1e6).toFixed(2)+'M'; return Math.floor(n).toLocaleString(); }
+        function formatCost(cs) { return Object.keys(cs).map(r=>`<span class="cost-badge ${RES_META[r].c}">${num(cs[r])} ${r.toUpperCase().substring(0,3)}</span>`).join(''); }
+
+        function buildResUI() {
+            document.getElementById('res-container').innerHTML = Object.keys(RES_META).filter(r=>RES_META[r].p<=game.phase).map(r=>`<div class="res-row ${RES_META[r].c}"><span>${RES_META[r].n}</span><div><span class="res-val" id="v-${r}">0</span> <span class="res-rate" id="r-${r}">/s</span></div></div>`).join('');
+            document.getElementById('rebirth-container').innerHTML = PHASES.filter(p=>p.id>1&&p.id<=game.phase+1&&p.id<=5&&(p.id!==2||game.phase<2)&&(p.id!==3||game.phase<3)).map(p=>`<button class="btn-rebirth reb-${p.id-1}" id="btn-reb-${p.id}" onclick="prestige(${p.id})">INITIATE REBIRTH ${p.id-1}<br><span style="font-size:0.9rem;font-family:'JetBrains Mono',monospace;letter-spacing:0;">Req: ${num(p.reqAmt)} ${RES_META[p.reqRes].n}</span></button>`).join('');
+        }
+        function buildShopUI() { let h3=document.getElementById('shop-container').previousElementSibling; if(activeTab===3){h3.style.display='none'; document.getElementById('shop-container').innerHTML=''; return;} h3.style.display='block'; let p={1:{c:'min',t:['pho','wat']},2:{c:'min',t:['pho','wat']},4:{c:'ano',t:['tim','ent']},5:{c:'par',t:['con','inf']}}[activeTab]; document.getElementById('shop-container').innerHTML=p.t.map(t=>`<button class="shop-btn" onclick="transmute('${p.c}','${t}')">TRADE 10% <strong class="${RES_META[p.c].c}">${RES_META[p.c].n}</strong><br><span style="font-size:0.85rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">> Yields 25x in <span class="${RES_META[t].c}">${RES_META[t].n}</span></span></button>`).join(''); }
+        function buildTabsUI() { document.getElementById('tabs-container').innerHTML=PHASES.filter(p=>p.id<=game.phase).map(p=>`<button class="tab-btn ${p.id===activeTab?'active':''}" onclick="switchTab(${p.id})">PHASE ${p.id}: ${p.name.toUpperCase()}</button>`).join(''); }
+        function switchTab(id) { activeTab=id; buildTabsUI(); buildShopUI(); buildContentUI(); }
+        function buildContentUI() {
+            if(activeTab === 2) {
+                let h=`<h3>Phase 2: Evolutionary Path</h3>`;
+                if(!game.p2path) {
+                    h+=`<p style="color:#94a3b8;margin-bottom:20px;">Choose your cosmic trajectory. This choice is permanent.</p><div class="upg-grid"><div class="item-card upgrade"><div><div class="item-header" style="color:#60a5fa">Path of Velocity</div><div class="item-desc">Reduces base time cycle.<br>L1: 0.85s ticks.<br>Passive: Manual extraction yields bonus photons.</div></div><button class="btn-buy" onclick="pickP2(1)">CHOOSE VELOCITY</button></div><div class="item-card upgrade"><div><div class="item-header" style="color:#f43f5e">Path of Dominance</div><div class="item-desc">Multiplies all production.<br>L1: 1.20x Generation.<br>Passive: Manual extraction vastly improved.</div></div><button class="btn-buy" style="background:linear-gradient(180deg,#e11d48 0%,#be123c 100%)" onclick="pickP2(2)">CHOOSE DOMINANCE</button></div><div class="item-card upgrade"><div><div class="item-header" style="color:#a8a29e">Path of Efficiency</div><div class="item-desc">Reduces all structural & genomic costs.<br>L1: 10% Cost Reduction.<br>Passive: Matter exchange yields improved.</div></div><button class="btn-buy" style="background:linear-gradient(180deg,#78716c 0%,#57534e 100%)" onclick="pickP2(3)">CHOOSE EFFICIENCY</button></div><div class="item-card upgrade"><div><div class="item-header" style="color:#10b981">Path of Resonance</div><div class="item-desc">Harnesses probability.<br>L1: 5% chance for 10x tick.<br>Passive: Clicks have 20% chance for 5x.</div></div><button class="btn-buy" style="background:linear-gradient(180deg,#059669 0%,#047857 100%)" onclick="pickP2(4)">CHOOSE RESONANCE</button></div></div>`;
+                } else {
+                    let effLvl = Math.min(5, game.p2lvl||0);
+                    let c=getP2Cost(game.p2lvl+1), ac=c?getActCost(c, 2):null;
+                    let nms=["","Velocity (Speed)","Dominance (Power)","Efficiency (Cost)","Resonance (Luck)"];
+                    let dsc=["", `Tick cycle: ${(0.95-effLvl*0.1).toFixed(2)}s<br>Next: ${effLvl<5?(0.95-(effLvl+1)*0.1).toFixed(2):"MAX"}s`, `Production Mult: ${Math.pow(1.2,effLvl).toFixed(2)}x<br>Next: ${effLvl<5?Math.pow(1.2,effLvl+1).toFixed(2):"MAX"}x`, `Cost Reduction: ${effLvl*10}%<br>Next: ${effLvl<5?(effLvl+1)*10:"MAX"}%`, `Resonance (10x Tick): ${effLvl*5}% chance<br>Next: ${effLvl<5?(effLvl+1)*5:"MAX"}% chance`];
+                    let ascDesc = ""; 
+                    if(game.p2path===1) { if(game.p2lvl>=6) ascDesc+="<br><span style='color:#a855f7;font-weight:bold;'>L6 ASCEND: Auto-Click 10/s</span>"; if(game.p2lvl>=7) ascDesc+="<br><span style='color:#3b82f6;font-weight:bold;'>L7 ASCEND: Time Dilation (5% for 60x tick)</span>"; if(game.p2lvl>=8) ascDesc+="<br><span style='color:#fbbf24;font-weight:bold;'>L8 ASCEND: Phase 4 Output x10,000</span>"; }
+                    if(game.p2path===2) { if(game.p2lvl>=6) ascDesc+="<br><span style='color:#a855f7;font-weight:bold;'>L6 ASCEND: Omni-Extraction Active</span>"; if(game.p2lvl>=7) ascDesc+="<br><span style='color:#3b82f6;font-weight:bold;'>L7 ASCEND: Global Prod x10,000</span>"; if(game.p2lvl>=8) ascDesc+="<br><span style='color:#fbbf24;font-weight:bold;'>L8 ASCEND: Paradigm Mastery (Keep P1)</span>"; }
+                    if(game.p2path===3) { if(game.p2lvl>=6) ascDesc+="<br><span style='color:#a855f7;font-weight:bold;'>L6 ASCEND: Exchange Yield x250</span>"; if(game.p2lvl>=7) ascDesc+="<br><span style='color:#3b82f6;font-weight:bold;'>L7 ASCEND: Cost Scaling -5%</span>"; if(game.p2lvl>=8) ascDesc+="<br><span style='color:#fbbf24;font-weight:bold;'>L8 ASCEND: P3 & P4 Costs Halved</span>"; }
+                    if(game.p2path===4) { if(game.p2lvl>=6) ascDesc+="<br><span style='color:#a855f7;font-weight:bold;'>L6 ASCEND: Harmonic Cascade (100x Resonance)</span>"; if(game.p2lvl>=7) ascDesc+="<br><span style='color:#3b82f6;font-weight:bold;'>L7 ASCEND: Quantum Clicks (Clicks x100)</span>"; if(game.p2lvl>=8) ascDesc+="<br><span style='color:#fbbf24;font-weight:bold;'>L8 ASCEND: Phase 3 & 4 Prod x1000</span>"; }
+                    h+=`<div class="item-card global" style="max-width:500px;margin:0 auto;text-align:center;"><h2 style="color:var(--bio);margin-top:0;">Path of ${nms[game.p2path]} - Level ${game.p2lvl}/8</h2><p style="font-size:1.1rem;color:#e2e8f0;line-height:1.6;">${dsc[game.p2path]}${ascDesc}</p><div style="margin:20px 0;font-family:'JetBrains Mono';font-size:1.1rem;">Upgrade Cost: <span style="color:var(--min)">${ac?formatP2Cost(ac):"MAX LEVEL REACHED"}</span></div><button class="btn-rebirth reb-2" id="btn-upg-p2" onclick="upgradeP2()" ${game.p2lvl>=8||!checkP2Afford(ac)?'disabled':''}>EVOLVE PATH<br><span style="font-size:0.8rem;">(Resets Phase 1 Progress)</span></button></div>`;
+                }
+                document.getElementById('content-container').innerHTML = h; updateUI(); return;
+            }
+            if(activeTab === 3) {
+                let revBtn = !game.p3rev ? `<button id="btn-rev-p3" class="btn-buy glob" style="position:absolute;top:10px;left:10px;width:auto;z-index:20;background:linear-gradient(180deg,#818cf8 0%,#4f46e5 100%);border-color:var(--dar);box-shadow:0 0 10px rgba(129,140,248,0.5);" onclick="revealP3()">🌌 REVEAL HIDDEN STARS (5 DAR)</button>` : '';
+                let h=`<h3>Phase 3: The Constellation Grid</h3><p style="color:#94a3b8;margin-bottom:10px;">Drag to pan. Scroll to zoom. Connect the stars to form the constellation.</p><div style="position:relative;">${revBtn}<div id="tree-viewport" onmousedown="ts_dn(event)" onmousemove="ts_mv(event)" onmouseup="ts_up()" onmouseleave="ts_up()" onwheel="ts_wh(event)" style="position:relative;width:100%;height:65vh;background:radial-gradient(circle at center,#0f172a,#020617);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:grab;"><div id="tree-canvas" style="position:absolute;top:50%;left:50%;transform:translate(0px,0px) scale(1);transform-origin:0 0;width:0;height:0;"><svg id="tree-lines" style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none;"></svg><div id="tree-nodes"></div></div></div></div>`;
+                document.getElementById('content-container').innerHTML = h;
+                
+                let lH='', nH='';
+                P3_NODES.forEach(n => {
+                    if(n.hid && !game.p3rev) return;
+                    n.r.forEach(rI => { let req=P3_NODES.find(x=>x.i===rI); if(req && (!req.hid || game.p3rev)){ let u=game.p3.includes(n.i); lH+=`<line x1="${req.x}" y1="${req.y}" x2="${n.x}" y2="${n.y}" stroke="${u?'#fbbf24':'#334155'}" stroke-width="4" style="${u?'filter:drop-shadow(0 0 5px #fbbf24);':''} transition:all 0.3s;"/>`; } });
+                    let unl=game.p3.includes(n.i), avl=n.r.length===0||n.r.some(req=>game.p3.includes(req)), bg=unl?`background:linear-gradient(180deg,rgba(251,191,36,0.15) 0%,rgba(15,23,42,0.9) 100%);border-color:var(--sta);box-shadow:0 0 20px rgba(251,191,36,0.2);`:avl?`background:var(--panel);border-color:#64748b;`:`background:rgba(0,0,0,0.5);border-color:#334155;opacity:0.5;`, btn=unl?`<button class="btn-buy" disabled style="background:#22c55e;color:#fff;">CONNECTED</button>`:avl?`<button class="btn-buy glob" id="buy-p3-${n.i}" onclick="buyP3(${n.i})">CONNECT</button>`:`<button class="btn-buy" disabled style="background:#334155;">LOCKED</button>`;
+                    nH+=`<div class="item-card global" style="position:absolute;left:${n.x}px;top:${n.y}px;width:260px;transform:translate(-50%,-50%);${bg} z-index:10;"><div><div class="item-header" style="color:${unl?'var(--sta)':avl?'#e2e8f0':'#64748b'};">${n.n}</div><div class="item-desc" style="font-size:0.85rem;min-height:30px;">${n.d}</div><div class="item-cost">${formatCost(n.c)}</div></div>${btn}</div>`;
+                });
+                document.getElementById('tree-lines').innerHTML=lH; document.getElementById('tree-nodes').innerHTML=nH; window.updateTreeT(); updateUI(); return;
+            }
+            let h=`<h3>Structures (Phase ${activeTab})</h3>`;
+            if(activeTab===4) h+=`<div class="item-card global" style="border-color:var(--voi); margin-bottom: 20px; text-align:center; max-width:500px; margin-left:auto; margin-right:auto;"><h2 style="color:var(--voi);margin-top:0;">Void Infusion: Level ${game.vInf||0}</h2><p style="color:#e2e8f0;font-size:1.1rem;margin-bottom:15px;">Phase 4 Production: x${Math.pow(2, game.vInf||0)}</p><button class="btn-buy" id="btn-inf-p4" style="background:linear-gradient(180deg,#9333ea 0%,#7e22ce 100%);" onclick="infuseVoid()">INFUSE VOID (Cost: ${Math.pow(2, game.vInf||0)} VOI)</button></div>`;
+            h+=`<div class="upg-grid">${DB.b.filter(b=>b.phase===activeTab).map(b=>{
+                let mutCost = Math.pow(2,game.mut[b.id]||0);
+                let mBtn=(b.phase===1 && game.phase>=3)?`<button class="btn-buy" id="mut-${b.id}" style="background:linear-gradient(180deg,#c084fc 0%,#9333ea 100%);margin-top:5px;font-size:0.8rem;padding:6px;" onclick="mutateBld('${b.id}')">🧬 MUTATE (${mutCost} MUT)</button>`:'';
+                return `<div class="item-card"><div><div class="item-header"><span style="color:${(game.mut[b.id]||0)>0?'var(--mut)':'inherit'}">${b.name} ${(game.mut[b.id]||0)>0?`(+${game.mut[b.id]})`:''}</span> <span style="color:#64748b;font-family:'JetBrains Mono',monospace;" id="cnt-${b.id}">0</span></div><div class="item-desc">${b.desc}</div><div class="item-cost" id="cst-${b.id}"></div></div><div><button class="btn-buy" id="buy-${b.id}" onclick="buyBld('${b.id}')">SYNTHESIZE</button>${mBtn}</div></div>`;
+            }).join('')}</div><h3 style="margin-top:30px;">Genetic Evolutions</h3><div class="upg-grid">`;
+            let au=DB.u.filter(u=>u.phase===activeTab&&!game.upg[u.id]&&(!u.reqBoost||game.upg[u.reqBoost]));
+            h+=au.length===0?`<span style="color:#64748b;font-style:italic;grid-column:1/-1;">All genomic sequences for this phase mapped.</span>`:au.map(u=>`<div class="item-card upgrade ${u.isGlobal?'global':u.target==='phase1_odrive'?'overdrive':''}"><div><div class="item-header" style="color:${u.isGlobal?'var(--sta)':u.target==='phase1_odrive'?'var(--bio)':'var(--mut)'};border-bottom-color:rgba(255,255,255,0.1);">${u.name}</div><div class="item-desc">${u.desc}</div><div class="item-cost">${formatCost(getActCost(u.cost, u.phase))}</div></div><button class="btn-buy ${u.isGlobal?'glob':u.target==='phase1_odrive'?'odrive':'upg'}" id="buy-u-${u.id}" onclick="buyUpg('${u.id}')">EVOLVE</button></div>`).join('');
+            document.getElementById('content-container').innerHTML=h+'</div>'; updateUI();
+        }
+
+        function updateUI() {
+            let bT=getTickTime(), tm=1.0/bT, ts=bT<0.95?`/${bT.toFixed(2)}s`:'/s';
+            for(let r in RES_META) { let v=document.getElementById(`v-${r}`), el=document.getElementById(`r-${r}`); if(v&&el) { v.innerText=num(game.res[r]); let rv=game.rate[r]/tm; el.innerText=game.rate[r]?`(${game.rate[r]>0?'+':''}${num(rv)}${ts})`:`(0${ts})`; el.style.color=game.rate[r]<0?'#f43f5e':'inherit'; } }
+            PHASES.forEach(p=>{ let btn=document.getElementById(`btn-reb-${p.id}`); if(p.id>1&&btn) btn.disabled=(game.res[p.reqRes]||0)<p.reqAmt; });
+            if(activeTab===2 && game.p2path>0) { let btn=document.getElementById('btn-upg-p2'); if(btn) { let c=getP2Cost(game.p2lvl+1); btn.disabled = game.p2lvl>=8 || !c || !checkP2Afford(getActCost(c, 2)); } }
+            if(activeTab===3) { 
+                let revBtn=document.getElementById('btn-rev-p3'); if(revBtn) revBtn.disabled=(game.res.dar||0)<5;
+                P3_NODES.forEach(n=>{ let b=document.getElementById(`buy-p3-${n.i}`); if(b){ let aff=true; for(let r in n.c) if((game.res[r]||0)<n.c[r]) aff=false; b.disabled=!aff; } }); 
+            }
+            if(activeTab===4) { let infBtn=document.getElementById('btn-inf-p4'); if(infBtn) infBtn.disabled=(game.res.voi||0)<Math.pow(2,game.vInf||0); }
+            DB.b.filter(b=>b.phase===activeTab).forEach(b=>{ 
+                let btn=document.getElementById(`buy-${b.id}`); if(btn){ document.getElementById(`cnt-${b.id}`).innerText=`Lvl ${game.bld[b.id]||0}`; let c=getCost(b.id), aff=true; document.getElementById(`cst-${b.id}`).innerHTML=formatCost(c); for(let r in c) if((game.res[r]||0)<c[r]) aff=false; if(b.sac&&(game.bld[b.sac]||0)<1) aff=false; btn.disabled=!aff; } 
+                let mutCost = Math.pow(2,game.mut[b.id]||0);
+                let mBtn=document.getElementById(`mut-${b.id}`); if(mBtn) mBtn.disabled=(game.res.mut||0)<mutCost;
+            });
+            DB.u.filter(u=>u.phase===activeTab&&!game.upg[u.id]).forEach(u=>{ let btn=document.getElementById(`buy-u-${u.id}`); if(btn){ let aff=true, c=getActCost(u.cost, u.phase); for(let r in c) if((game.res[r]||0)<c[r]) aff=false; btn.disabled=!aff; } });
+        }
+
+        let aTmr=0; setInterval(()=>{
+            let nw=Date.now(), dt=Math.min(86400*7, Math.max(0, (nw-game.lastTick)/1000)); game.lastTick=nw;
+            if((aTmr+=dt)>=15) { saveGame(true); aTmr=0; }
+            let effLvl = Math.min(5, game.p2lvl||0);
+            
+            let globalTickMult = 1.0;
+            if(game.p2path===4 && effLvl>0 && Math.random() < effLvl*0.05) globalTickMult *= (game.p2lvl>=6 ? 100 : 10);
+            if(game.p2path===1 && game.p2lvl>=7 && Math.random() < 0.05) globalTickMult *= 60;
+            
+            let gm=1, p3gm=1, p1m=1, p4m=1, pm={1:1+((game.res.mut||0)*.25),2:1,3:1+((game.res.voi||0)*.25),4:1+((game.res.sin||0)*.25),5:1};
+            let bT=getTickTime(), tm=1.0/bT, p2pwr=game.p2path===2?Math.pow(1.2,effLvl):1.0;
+            if(game.p2path===2 && game.p2lvl>=7) p2pwr *= 10000;
+            
+            DB.u.filter(u=>u.isGlobal&&game.upg[u.id]).forEach(u=>{gm*=u.mult; p3gm+=(u.mult-1);}); 
+            for(let i=0;i<5;i++) if(game.upg[`u1_odrive_${i}`]) p1m*=2;
+            if(game.p3.includes(1))p1m*=10; if(game.p3.includes(2))p1m*=50; if(game.p3.includes(3))p1m*=100;
+            if(game.p3.includes(4))p4m*=5; if(game.p3.includes(5))p4m*=25;
+            if(game.p3.includes(32))p3gm*=5; if(game.p3.includes(33))p4m*=50;
+            if(game.p2path===1 && game.p2lvl>=8) p4m*=10000;
+            if(game.p2path===4 && game.p2lvl>=8) { p3gm *= 1000; p4m *= 1000; }
+            p4m *= Math.pow(2, game.vInf||0);
+            
+            let cks=[]; while(dt>0){ let c=Math.min(dt,1); cks.push(c); dt-=c; }
+            cks.forEach(d=>{
+                let rDt=d; d*=tm;
+                for(let r in RES_META) game.rate[r]=0;
+                DB.b.filter(b=>game.bld[b.id]>0).forEach(b=>{
+                    let c=game.bld[b.id], mMutPower=2, mMut=b.phase===1?Math.pow(mMutPower,game.mut[b.id]||0):1;
+                    let pmL=pm[b.phase]*gm*(b.phase===1?p1m*mMut:1)*(b.phase===4?p4m:1)*p2pwr*globalTickMult; DB.u.filter(u=>u.target===b.id&&game.upg[u.id]).forEach(u=>pmL*=u.mult);
+                    let upk=true; if(b.cons) { for(let r in b.cons) if((game.res[r]||0)<b.cons[r]*c*d) upk=false; if(upk) for(let r in b.cons) { game.res[r]-=b.cons[r]*c*d; game.rate[r]-=b.cons[r]*c*(d/rDt); } }
+                    if(upk&&b.prod) for(let r in b.prod) { game.res[r]+=b.prod[r]*c*pmL*d; game.rate[r]+=b.prod[r]*c*pmL*(d/rDt); }
+                });
+                if(game.p3.includes(16)) manualClick(5*d, true);
+                if(game.p2path===1 && game.p2lvl>=6) manualClick(10*d, true);
+                if(game.p3.includes(0)) { game.res.met+=1*d*p2pwr*p3gm*globalTickMult; game.rate.met+=1*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                if(game.p3.includes(17)) { game.res.met+=100*d*p2pwr*p3gm*globalTickMult; game.rate.met+=100*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                if(game.p3.includes(31)) { game.res.met+=2000*d*p2pwr*p3gm*globalTickMult; game.rate.met+=2000*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                if(game.p3.includes(20)) { game.res.dar+=(1/300)*d*p2pwr*p3gm*globalTickMult; game.rate.dar+=(1/300)*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                if(game.p3.includes(34)) { game.res.mut+=(1/60)*d*p2pwr*p3gm*globalTickMult; game.rate.mut+=(1/60)*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                let p3s=0, p3p=0;
+                if(game.p3.includes(21)) p3s+=20; if(game.p3.includes(22)) p3s+=75; if(game.p3.includes(23)) p3s+=300; if(game.p3.includes(24)) p3s+=1500; if(game.p3.includes(25)) p3s+=10000;
+                if(game.p3.includes(26)) p3p+=20; if(game.p3.includes(27)) p3p+=75; if(game.p3.includes(28)) p3p+=300; if(game.p3.includes(29)) p3p+=1500; if(game.p3.includes(30)) p3p+=10000;
+                if(p3s>0){ game.res.sta+=p3s*d*p2pwr*p3gm*globalTickMult; game.rate.sta+=p3s*p2pwr*p3gm*globalTickMult*(d/rDt); }
+                if(p3p>0){ game.res.pla+=p3p*d*p2pwr*p3gm*globalTickMult; game.rate.pla+=p3p*p2pwr*p3gm*globalTickMult*(d/rDt); }
+            }); updateUI();
+        }, 100);
+
+        let aud, osc, lfo, gn, isP=false; function toggleMusic() { if(isP) { aud.suspend(); isP=false; document.getElementById('btn-music').innerText="🔇 Initialize Resonance"; return; } if(!aud) { aud=new(window.AudioContext||window.webkitAudioContext)(); osc=aud.createOscillator(); osc.type='sine'; osc.frequency.value=45; lfo=aud.createOscillator(); lfo.frequency.value=0.05; gn=aud.createGain(); gn.gain.value=0.15; let lg=aud.createGain(); lg.gain.value=0.4; lfo.connect(lg); lg.connect(gn.gain); osc.connect(gn); gn.connect(aud.destination); osc.start(); lfo.start(); } else aud.resume(); isP=true; document.getElementById('btn-music').innerText="🔊 Halt Resonance"; }
+
+        let db, uId, aId, fs, useC=false;
+        async function initStorage() {
+            if(typeof __firebase_config!=='undefined') {
+                useC=true; const {initializeApp}=await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"), {getAuth,signInWithCustomToken,signInAnonymously,onAuthStateChanged}=await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"); fs=await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                aId=typeof __app_id!=='undefined'?__app_id:'default-app-id'; const app=initializeApp(JSON.parse(__firebase_config)); const auth=getAuth(app); db=fs.getFirestore(app);
+                if(typeof __initial_auth_token!=='undefined'&&__initial_auth_token) await signInWithCustomToken(auth,__initial_auth_token); else await signInAnonymously(auth);
+                onAuthStateChanged(auth, async u=>{ if(u){ uId=u.uid; await loadGame(); } });
+            } else await loadGame();
+        }
+        async function saveGame(isA=false) {
+            let s=JSON.stringify(game);
+            if(useC&&uId&&fs) { try{ await fs.setDoc(fs.doc(db,'artifacts',aId,'users',uId,'saves','main'),{data:s}); if(!isA) logMsg("CLOUD STATE ARCHIVED."); }catch(e){ if(!isA) logMsg("CLOUD ARCHIVE FAILED."); } }
+            else { try{ localStorage.setItem('botanicalV8',s); if(!isA) logMsg("LOCAL STATE ARCHIVED."); }catch(e){ if(!isA) logMsg("ARCHIVE FAILED."); } }
+        }
+        async function loadGame() {
+            let s=null;
+            if(useC&&uId&&fs) { try{ const d=await fs.getDoc(fs.doc(db,'artifacts',aId,'users',uId,'saves','main')); if(d.exists()) s=d.data().data; }catch(e){} }
+            else { try{ s=localStorage.getItem('botanicalV8'); }catch(e){} }
+            if(s){ try{ let p=JSON.parse(s); for(let r in p.res) if(game.res[r]!==undefined) game.res[r]=p.res[r]||0; for(let b in p.bld) if(game.bld[b]!==undefined) game.bld[b]=p.bld[b]||0; for(let u in p.upg) if(game.upg[u]!==undefined) game.upg[u]=p.upg[u]||false; if(p.phase) game.phase=p.phase; game.p2path=p.p2path||0; game.p2lvl=p.p2lvl||0; game.p3=p.p3||[]; game.mut=p.mut||{}; game.p3rev=p.p3rev||false; game.vInf=p.vInf||0; if(p.lastTick){ let os=(Date.now()-p.lastTick)/1000; if(os>60) logMsg(`OFFLINE PROGRESS: ${num(os)}s simulated.`); game.lastTick=p.lastTick; } else game.lastTick=Date.now(); logMsg(useC?"CLOUD STATE RESTORED.":"LOCAL STATE RESTORED."); }catch(e){}} else logMsg("SYSTEM INITIALIZED. AWAITING INPUT.");
+            activeTab=game.phase; buildResUI(); buildTabsUI(); buildShopUI(); buildContentUI();
+        }
+        document.addEventListener("visibilitychange", ()=>document.visibilityState==="hidden"&&saveGame(true)); window.addEventListener("beforeunload", ()=>saveGame(true));
+        initStorage();
+    </script>
+</body>
+</html>
